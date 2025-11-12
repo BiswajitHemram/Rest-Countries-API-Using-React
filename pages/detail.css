@@ -1,0 +1,267 @@
+.back-button {
+  margin-block: 90px;
+  background-color: var(--bg-input);
+  outline: none;
+  border: none;
+  box-shadow: var(--shadow-element) 0px 3px 8px;
+  padding-inline: 30px;
+  padding-block: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--text-color);
+}
+
+.back-button i {
+  margin-right: 6px;
+}
+
+.country-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 100px;
+}
+
+.country-container .country-flag {
+  width: 500px;
+  flex-shrink: 0;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.country-container .country-flag img {
+  width: 100%;
+}
+
+.country-details {
+  flex-grow: 1;
+}
+
+h2.country-name {
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.country-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-block: 20px 60px;
+}
+
+.country-info-item {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.country-info-item span {
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.country-borders {
+  display: flex;
+  gap: 16px;
+}
+
+.country-borders-label {
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-inline: 1%;
+}
+
+.country-borders-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.country-border {
+  color: inherit;
+  text-decoration: none;
+  padding-inline: 30px;
+  padding-block: 8px;
+  border-radius: 7px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  font-weight: 300;
+  background-color: var(--bg-input);
+}
+
+.shimmer-detail figure{
+  background-color: var(--shimmer-card);
+  height: 300px;
+}
+
+.shimmer-detail h2.country-name{
+  background-color: var(--shimmer-card);
+  height: 43px;
+  width: 300px;
+  /* margin-inline: auto; */
+}
+
+.shimmer-detail .country-info-left .country-info-item{
+  background-color: var(--shimmer-card);
+  height: 24px;
+  width: 200px;
+}
+
+.shimmer-detail .country-info-right .country-info-item{
+  background-color: var(--shimmer-card);
+  height: 24px;
+  width: 200px;
+}
+
+
+.shimmer-detail .country-borders-label{
+  height: 24px;
+  width: 160px;
+  background-color: var(--shimmer-card);
+}
+
+.shimmer-detail .country-border{
+  height: 40px;
+  width: 116px;
+  background-color: var(--shimmer-card);
+}
+
+@media (max-width: 1330px) {
+  .country-container .country-flag {
+    width: 450px;
+  }
+}
+
+@media (max-width: 1230px) {
+  .country-container .country-flag {
+    width: 400px;
+  }
+
+  h2.country-name {
+    font-size: 32px;
+  }
+
+  .country-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-block: 20px 30px;
+  }
+
+  .country-info-item {
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  .country-info-item span {
+    font-size: 16px;
+  }
+
+  .country-borders-label {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1130px) {
+  .back-button {
+    margin-block: 60px;
+  }
+
+  .country-container .country-flag {
+    width: 500px;
+    height: 300px;
+  }
+
+  .country-container .country-flag img {
+    height: 100%;
+  }
+
+  .country-container {
+    justify-content: unset;
+    gap: 80px;
+    flex-direction: column;
+  }
+
+  .country-info {
+    gap: 60px;
+    margin-block: 20px 60px;
+  }
+}
+
+
+@media (max-width: 786px) {
+
+  .theme-container {
+    font-size: 18px;
+  }
+
+
+  .back-button{
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 628px) {
+  .country-container .country-flag {
+    width: 450px;
+  }
+
+  h2.country-name {
+    text-align: center;
+  }
+
+  .country-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .country-info-left,
+  .country-info-right {
+    min-width: 260px;
+  }
+}
+
+@media (max-width: 528px) {
+
+  .theme-container {
+    font-size: 16px;
+  }
+
+  .country-container {
+    gap: 60px;
+  }
+
+  .country-container .country-flag {
+    width: 400px;
+  }
+
+  .country-info {
+    align-items: flex-start;
+    margin-block: 20px 40px;
+  }
+
+  h2.country-name {
+    text-align: left;
+  }
+}
+
+@media (max-width: 425px) {
+
+  .theme-container {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+
+  .country-container .country-flag {
+    width: fit-content;
+  }
+
+  .shimmer-detail .country-flag{
+    max-width: 300px;
+    width: 100%;
+  }
+}
