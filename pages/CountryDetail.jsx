@@ -14,13 +14,14 @@ export default function CountryDetail() {
   const [isError, setIsError] = useState({ status: false });
   const navigation = useNavigate();
   const [isDark] = useTheme();
+  console.log(`name: ${countryName}`);
 
   useEffect(() => {
 
     async function getCountryDetail() {
       try {
         const response = await fetch(
-          `https://restcountries.com/v3.1/name/${countryName}?fullText=true`
+          `https://countries.dev/alpha/${countryName}`
         );
 
         if (!response.ok) {
@@ -50,23 +51,22 @@ export default function CountryDetail() {
         {isLoading ? (
           <ShimmerDetail />
         ) : (
-          countryData.map((country) => {
+          [countryData].map((country) => {
             return (
               <ShowCountry
-                key={country.name.common}
-                name={country.name.common}
+                key={country.name}
+                name={country.name}
                 flag={country.flags.svg}
                 native={
-                  country.name.nativeName &&
-                  Object.values(country.name.nativeName)[0].common
+                  country.name.nativeName 
                 }
                 population={new Intl.NumberFormat("en-US").format(
                   country.population || 0
                 )}
                 region={country.region}
                 subRegion={country.subregion || "No Sub Region"}
-                capital={country.capital && country.capital.join(", ")}
-                top={country.tld?.join(", ") || "No Domain Name"}
+                capital={country.capital}
+                top={country.topLevelDomain?.join(", ") || "No Domain Name"}
                 languages={country.languages}
                 currencies={country.currencies}
                 description={country.flags.alt}

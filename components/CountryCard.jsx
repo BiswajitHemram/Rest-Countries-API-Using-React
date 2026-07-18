@@ -1,12 +1,12 @@
 
 import React from "react";
 
-function CountryCard({ countryName, countryFlag, description, popluation, region, capital }) {
+function CountryCard({ countryName, countryFlag, popluation, region, capital, alphaCode }) {
   
   return (
-    <div className="card" data-country={countryName}>
+    <div className="card" data-country={alphaCode} data-rabd={alphaCode}>
       <div className="flag-container">
-        <img src={countryFlag} alt={description} className="country-flag" loading="lazy" />
+        <img src={countryFlag}  className="country-flag" loading="lazy" />
       </div>
       <div className="country-gist">
         <h3 className="country-name" title={countryName}>
@@ -19,7 +19,7 @@ function CountryCard({ countryName, countryFlag, description, popluation, region
           Region: <span>{region}</span>
         </p>
         <p className="captial">
-          Captial: <span>{capital?.length ? capital.join(", ") : "No Capital"}</span>
+          Captial: <span>{capital?.length ? capital : "No Capital"}</span>
         </p>
       </div>
     </div>

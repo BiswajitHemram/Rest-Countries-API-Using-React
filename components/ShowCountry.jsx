@@ -19,18 +19,16 @@ export default function ShowCountry({
     .map((currencyKey) => currencies?.[currencyKey].name)
     .join(", ");
 
-  const listOfLanguages = Object.keys(languages || {})
-    .map((languageKey) => languages?.[languageKey])
-    .join(", ");
+  const listOfLanguages = languages.map(languageObj => languageObj.name).join(", ");
 
   const [countryBorder, setCountryBorder] = useState([]);
-
+  console.log(countryBorder);
   
   useEffect(() => {
     Promise.all(
       borders.map(async (borderName) => {
         const fetchData = await fetch(
-          `https://restcountries.com/v3.1/alpha/${borderName}`
+          `https://countries.dev/alpha/${borderName}?fields=name,alpha3Code`
         );
         return await fetchData.json();
       })
@@ -85,9 +83,9 @@ export default function ShowCountry({
           <p className="country-borders-label">Border Countries:</p>
           <div className="country-borders-list">
             {!countryBorder.length !== 0 &&
-              countryBorder.map(([border]) => (
-                <Link className="country-border" key={border.name.common} to={`/${border.name?.common}`}>
-                  {border.name?.common}
+              countryBorder.map((border) => (
+                <Link className="country-border" key={border.name} to={`/${border.alpha3Code}`}>
+                  {border.name}
                 </Link>
               ))}
           </div>

@@ -17,9 +17,13 @@ export default function CountryList() {
 
 
   // call the country data
+  'https://countries.dev/countries?fields=name%2Ccapital%2Cflag&full=true&sort=population", '
+  'https://restcountries.com/v3.1/all?fields=name,flags,capital,cca3,population,region,maps", '
   useEffect(() => {
     fetch(
-      "https://restcountries.com/v3.1/all?fields=name,flags,capital,cca3,population,region,maps"
+      "https://countries.dev/countries?fields=name%2Ccapital%2Cflag&full=true&sort=population",
+    
+
     )
       .then((res) => res.json())
       .then((data) => {
@@ -33,6 +37,7 @@ export default function CountryList() {
   function openCountryDetails(e) {
     const countryCard = e.target.closest(".card");
     if (countryCard?.hasAttribute("data-country")) {
+      console.log(countryCard?.getAttribute("data-country"));
       navigate(`${countryCard.getAttribute("data-country").toLowerCase()}`);
     }
   }
@@ -42,7 +47,7 @@ export default function CountryList() {
     if (!countryData || countryData.length === 0) return [];
     const q = (query || "").toLowerCase().trim();
     return countryData.filter((country) => {
-      const nameMatch = country.name.common.toLowerCase().includes(q);
+      const nameMatch = country.name.toLowerCase().includes(q);
       if (region === "all") return nameMatch;
       return nameMatch && country.region.toLowerCase() === region;
     });
@@ -58,15 +63,17 @@ export default function CountryList() {
         <ShimmerCard />
       ) : (
         filteredCountries.map((country) => {
+          console.log(country.alpha3Code);
           return (
             <CountryCard
-              key={country.name.common}
-              countryName={country.name.common}
+              key={country.name}
+              countryName={country.name}
               countryFlag={country.flags.svg}
-              description={country.flags.alt}
+              // description={country.flags.alt}
               popluation={country.population}
               region={country.region}
               capital={country.capital}
+              alphaCode={country.alpha3Code}
             />
           );
         })
